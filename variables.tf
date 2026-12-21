@@ -73,7 +73,7 @@ output "private_subnet_ids" {
 variable "bastion_instance_type" {
   description = "Windows Bastion instance type"
   type        = string
-  default     = "t3.medium"
+  default     = "t3.micro"
 }
 
 variable "bastion_admin_cidr" {
