@@ -26,12 +26,12 @@ variable "layer1_state_key" {
 
 variable "ui_instance_type" {
   type    = string
-  default = "t3.small"
+  default = "t3.micro"
 }
 
 variable "api_instance_type" {
   type    = string
-  default = "t3.small"
+  default = "t3.micro"
 }
 
 variable "ui_min_size" {
