@@ -11,12 +11,12 @@ COMMIT_HASH="$(echo "${CODEBUILD_RESOLVED_SOURCE_VERSION:-$(git rev-parse --shor
 RELEASE_VERSION="${RELEASE_VERSION:-$(date -u +%Y%m%d-%H%M%S)-${COMMIT_HASH}}"
 
 echo "== Validating Layer-3 API Code (Release: $RELEASE_VERSION) =="
-python3 -m venv /tmp/jobportal-api-venv
-/tmp/jobportal-api-venv/bin/pip install --quiet -r "$LAYER3_DIR/api/requirements.txt"
-/tmp/jobportal-api-venv/bin/python -m py_compile "$LAYER3_DIR/api/app.py"
+python -m venv /tmp/jobportal-api-venv
+/tmp/jobportal-api-venv/Scripts/pip install --quiet -r "$LAYER3_DIR/api/requirements.txt"
+/tmp/jobportal-api-venv/Scripts/python -m py_compile "$LAYER3_DIR/api/app.py"
 (
   cd "$LAYER3_DIR/api"
-  /tmp/jobportal-api-venv/bin/python -c "import app; routes = [r.path for r in app.app.routes]; print('routes:', routes); assert '/health' in routes and '/api/health' in routes"
+  /tmp/jobportal-api-venv/Scripts/python -c "import app; routes = [r.path for r in app.app.routes]; print('routes:', routes); assert '/health' in routes and '/api/health' in routes"
 )
 bash -n "$LAYER3_DIR/deployment/common.sh" "$LAYER3_DIR/deployment/api/deploy.sh"
 
